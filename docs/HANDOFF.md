@@ -32,6 +32,7 @@
 | D13 | **有昼夜时间变化**：默认跟随本地时间，可手动设定；全部动态光照（Lumen），不烘焙 | GDD 4.2.4 |
 | D14 | **店内天窗使用调光玻璃**：透光度 0–100%（可全遮光）+ 颜色预设，自然光随之变化，可与试衣间灯光预设叠加 | GDD 4.2.5 |
 | D15 | **水帘后面有可以走的窄道，穿过水帘衣服、头发、皮肤会湿，之后慢慢变干**；湿润效果只改颜色、光泽、水珠，**不做透视** | GDD 4.3.4 |
+| D16 | **关卡结构**：主关卡 `L_QFit_Main` + 子关卡（入口几何 / 入口特效 / 店铺几何 / 店铺陈列 / 灯光 / 玩法占位）；灯光全部在 `L_Lighting`；不烘焙光照 | ScenePipeline 第 4 节 |
 
 ## 3. 未决问题（等负责人决定）
 1. 人物方案：MetaHuman 还是自建基础人体？（M0 验证后决定）
@@ -48,8 +49,10 @@
 | GDD 游戏设计文档 v0.5 | ✅ 完成 → `docs/GDD.md` |
 | 服装制作与导入流程 v0.1 | ✅ 完成（未经实际软件验证）→ `docs/ArtPipeline_Garment.md` |
 | 交接稿 | ✅ 本文件 → `docs/HANDOFF.md` |
-| UE5 C++ 项目骨架 | ⬜ 未开始 |
-| Git LFS / `.gitignore` / `.gitattributes` | ⬜ 未开始 |
+| 场景搭建规范 v0.1 | ✅ 完成 → `docs/ScenePipeline.md` |
+| UE5 项目创建（C++，名为 QFit） | ⬜ 未开始（负责人按 ScenePipeline 第 1 节创建） |
+| 场景：入口灰盒 / 店铺灰盒 | ⬜ 未开始（ChatGPT 指导，负责人操作） |
+| `.gitignore` / `.gitattributes`（LFS 规则） | ✅ 已提交到仓库根目录（负责人本地需执行 `git lfs install`） |
 | 基础人体（骨骼 + 形态键 + 身体分区） | ⬜ 未开始（M0 关键） |
 | 第一件测试服装（T 恤）走通流程 | ⬜ 未开始（M0 关键） |
 
@@ -135,16 +138,19 @@ Source/QFit/
 - 不要复刻任何现有游戏或品牌的内容（名称、美术、Logo）。
 
 ## 9. 下一步（按优先级）
-1. **[待分配]** 搭建 UE5 C++ 项目骨架：`.gitignore`、`.gitattributes`（LFS）、`QFit.uproject`、`Source/QFit` 模块、上面列的核心类空壳。
-2. **[负责人]** 制作 / 选定基础人体，确定骨骼、形态键列表、身体分区，写入 `Source_Art/Body/BodyShapes.md`。
-3. **[负责人]** 按 `ArtPipeline_Garment.md` 做第一件 T 恤，走通 CLO → Blender → UE5，记录卡住的地方。
-4. **[待分配]** 实现 `UOutfitComponent` + `UBodyShapeComponent` + `UGarmentDefinition`，做一个测试关卡 `L_FitTest`：滑条调身材，按钮换衣服。
-5. **[待分配]** 根据第 3 步的反馈修订 `ArtPipeline_Garment.md`。
+1. **[负责人]** 确定 UE5 版本，安装 Git LFS，按 `ScenePipeline.md` 第 0–2 节创建 **C++ 项目 `QFit`** 并提交；画店铺平面草图。
+2. **[ChatGPT 指导 → 负责人操作]** 场景任务 S1–S8（见 `ScenePipeline.md` 第 11 节）。S3 入口灰盒完成后先评审。场景里和代码相关的东西只放占位（第 7 节）。
+3. **[Claude]** 项目创建后，在 `Source/QFit` 里写核心类（第 7 节类表）。
+4. **[负责人]** 制作 / 选定基础人体，确定骨骼、形态键列表、身体分区，写入 `Source_Art/Body/BodyShapes.md`。
+5. **[负责人]** 按 `ArtPipeline_Garment.md` 做第一件 T 恤，走通 CLO → Blender → UE5，记录卡住的地方。
+6. **[Claude]** 实现 `UOutfitComponent` + `UBodyShapeComponent` + `UGarmentDefinition`，做一个测试关卡 `L_FitTest`：滑条调身材，按钮换衣服。
+7. **[待分配]** 根据第 5 步的反馈修订 `ArtPipeline_Garment.md`。
 
 ## 10. 工作日志（新的写在最上面）
 
 | 日期 | AI / 人 | 内容 |
 |---|---|---|
+| 2026-11-30 | Claude | 负责人决定先让 ChatGPT 指导搭场景。新增 `docs/ScenePipeline.md`（项目创建、设置、尺寸、关卡结构、命名、主材质、灰盒、灯光、性能、任务 S1–S8）；新增 `.gitignore`、`.gitattributes`；交接稿新增 D16，更新下一步分工 |
 | 2026-11-30 | Claude | 负责人确认：水帘后面可以走，穿过水帘衣服会湿。GDD 升级 v0.5（新增 4.3.4 湿润状态、水帘后窄道）；交接稿新增 D15 和两个类；服装流程补充湿度参数要求 |
 | 2026-11-30 | Claude | 负责人确认：水帘为沿楼梯走势的一段弧；有昼夜变化；店内窗户可调色、可全遮光。GDD 升级 v0.4（新增 4.2.4 时间变化、4.2.5 调光玻璃）；交接稿新增 D13、D14 和两个类 |
 | 2026-11-30 | Claude | 负责人提供入口概念图（下沉式店铺），存为 `docs/concept/entrance_ref_01.jpg`；GDD 升级 v0.3，新增 4.2.0 店铺定位与入口；交接稿新增决策 D12 |
@@ -165,6 +171,6 @@ Source/QFit/
 
 【粘贴 HANDOFF.md 全文】
 
-如需细节，我会再提供 GDD.md 和 ArtPipeline_Garment.md。
+如需细节，我会再提供 GDD.md、ScenePipeline.md 和 ArtPipeline_Garment.md。
 我的第一个问题 / 任务是：……
 ```

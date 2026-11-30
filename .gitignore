@@ -1,0 +1,37 @@
+# ---- Unreal Engine ----
+Binaries/
+DerivedDataCache/
+Intermediate/
+Saved/
+Build/
+.vs/
+.vscode/
+.idea/
+*.sln
+*.suo
+*.sdf
+*.opensdf
+*.VC.db
+*.VC.opendb
+*.xcworkspace
+*.xcodeproj
+Plugins/**/Binaries/
+Plugins/**/Intermediate/
+
+# Compiled / packaged output
+*.pdb
+*.exe
+*.dll
+*.lib
+*.obj
+*.pak
+
+# ---- Blender / art source temp files ----
+*.blend1
+*.blend2
+*.blend@
+
+# ---- OS ----
+.DS_Store
+Thumbs.db
+desktop.ini
